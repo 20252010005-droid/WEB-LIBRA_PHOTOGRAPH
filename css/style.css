@@ -1,0 +1,460 @@
+/* Variabel utama: ubah palet di sini untuk menyesuaikan identitas brand. */
+:root {
+  color-scheme: light;
+  --color-cream: #f7f1e8;
+  --color-paper: #fffdf9;
+  --color-peach: #e9ded1;
+  --color-coral: #98704f;
+  --color-coral-dark: #6f4e37;
+  --color-yellow: #ddc18d;
+  --color-sky: #eae3d8;
+  --color-ink: #3c322a;
+  --color-muted: #76695e;
+  --color-line: #e5dbcf;
+  --color-white: #ffffff;
+  --color-brown-dark: #30271f;
+  --color-brown-soft: #5d5147;
+  --color-muted-light: #a59a8d;
+  --color-cream-alt: #f3ebdf;
+  --color-service-lilac: #e7ddd5;
+  --color-service-sage: #dfe3d7;
+  --color-rating: #b88b42;
+  --color-footer: #3d342d;
+  --color-footer-muted: #c8beb3;
+  --color-footer-accent: #ddc18d;
+  --color-whatsapp: #26966a;
+  --color-lightbox: #29231e;
+  --color-lightbox-backdrop: rgba(28, 24, 20, .88);
+  --color-logo-dark: #252624;
+  --color-teal: #168f8b;
+  --color-cyan: #42bfcd;
+  --gradient-logo: linear-gradient(135deg, var(--color-logo-dark), var(--color-teal) 58%, var(--color-cyan));
+  --color-shadow-rgb: 60, 50, 42;
+  --color-white-rgb: 255, 255, 255;
+  --color-cream-rgb: 247, 241, 232;
+  --color-brown-dark-rgb: 48, 39, 31;
+  --color-whatsapp-rgb: 38, 150, 106;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+  --shadow-soft: 0 18px 50px rgba(var(--color-shadow-rgb), .09);
+  --radius-large: 28px;
+}
+
+/* Reset ringan dan fondasi tipografi. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+body.no-scroll { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+::selection { color: var(--color-ink); background: var(--color-yellow); }
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.section-pad { padding-block: 108px; }
+.skip-link { position: absolute; z-index: 99; top: 8px; left: 8px; padding: 10px 16px; transform: translateY(-150%); border-radius: 8px; background: var(--color-ink); color: var(--color-white); }
+.skip-link:focus { transform: translateY(0); }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--color-coral-dark); font-size: 10px; font-weight: 700; letter-spacing: .16em; line-height: 1.4; }
+.eyebrow-line { display: inline-block; width: 25px; height: 1px; background: currentColor; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.16; }
+h1, h2 { letter-spacing: -.035em; }
+h1 em, h2 em, .contact-info-card h3 em, .footer-note em { color: var(--color-coral); font-weight: 500; }
+.button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 15px; padding: 0 23px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 700; transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
+.button:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(var(--color-shadow-rgb), .12); }
+.button:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+.button-coral { background: var(--color-coral); color: var(--color-white); }
+.button-coral:hover { background: var(--color-coral-dark); }
+.button-outline { border-color: var(--color-line); background: transparent; color: var(--color-ink); }
+.button-outline:hover { border-color: var(--color-ink); background: var(--color-paper); }
+.button-outline svg, .nav-instagram svg, .footer-instagram svg, .instagram-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.button-outline svg .icon-fill, .nav-instagram svg .icon-fill, .footer-instagram svg .icon-fill, .instagram-icon svg .icon-fill { fill: currentColor; stroke: none; }
+.button-small { min-height: 42px; padding-inline: 17px; font-size: 11px; }
+.button-dark { background: var(--color-ink); color: var(--color-white); }
+.button-dark:hover { background: var(--color-brown-dark); }
+.button-full { width: 100%; }
+.text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--color-coral-dark); font-size: 12px; font-weight: 700; }
+.text-link span, .text-link:hover { transition: gap .2s ease; }
+.text-link:hover { gap: 17px; }
+
+/* Header sticky dengan menu yang berubah menjadi drawer di layar kecil. */
+.site-header { position: sticky; z-index: 20; top: 0; height: 78px; border-bottom: 1px solid rgba(var(--color-shadow-rgb), .06); background: rgba(var(--color-cream-rgb), .94); backdrop-filter: blur(14px); }
+.nav-wrap { display: flex; height: 100%; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-mark { display: grid; width: 37px; height: 37px; flex: 0 0 37px; place-items: center; background: var(--gradient-logo); background-clip: text; color: transparent; font-family: var(--font-heading); font-size: 36px; font-style: italic; line-height: 1; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-name { display: flex; flex-direction: column; font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.brand-name span { margin-top: 4px; font-family: var(--font-body); font-size: 8px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.site-nav { display: flex; align-items: center; gap: clamp(13px, 1.7vw, 24px); }
+.site-nav > a:not(.button) { color: var(--color-brown-soft); font-size: 10px; font-weight: 600; transition: color .2s ease; }
+.site-nav > a:not(.button):hover { color: var(--color-coral-dark); }
+.site-nav .nav-instagram { display: grid; width: 28px; height: 32px; place-items: center; }
+.menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 0; background: transparent; cursor: pointer; }
+.menu-toggle span { display: block; height: 2px; margin: 5px 0; border-radius: 2px; background: var(--color-ink); transition: transform .2s ease; }
+
+/* Hero full-width dengan foto utama. */
+.hero { position: relative; min-height: 650px; padding-top: 74px; padding-bottom: 90px; overflow: hidden; }
+.hero-grid { display: grid; min-height: 470px; grid-template-columns: 1fr 1.02fr; align-items: center; gap: 50px; }
+.hero-copy { position: relative; z-index: 1; padding-bottom: 12px; }
+.hero-copy .eyebrow { margin-bottom: 25px; }
+.hero h1 { max-width: 570px; margin-bottom: 22px; font-size: clamp(44px, 5vw, 65px); }
+.hero-intro { max-width: 460px; margin-bottom: 29px; color: var(--color-muted); font-size: 14px; }
+.hero-tagline { max-width: 440px; margin: -13px 0 27px; color: var(--color-teal); font-family: var(--font-heading); font-size: 14px; font-style: italic; line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+.hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 43px; }
+.avatar-stack { display: flex; padding-left: 3px; }
+.avatar-stack img { width: 33px; height: 33px; margin-left: -4px; border: 2px solid var(--color-cream); border-radius: 50%; object-fit: cover; }
+.hero-proof p { display: flex; flex-direction: column; margin: 0; font-size: 9px; line-height: 1.4; }
+.hero-proof strong { font-size: 12px; }
+.hero-proof p span { color: var(--color-muted); }
+.proof-star { margin-left: auto; color: var(--color-teal); font-size: 35px; }
+.hero-visual { position: relative; height: 460px; }
+.hero-photo { position: absolute; top: 0; right: 3%; width: 83%; height: 100%; overflow: hidden; border-radius: 48% 48% 8px 8px; background: var(--color-peach); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-note { position: absolute; right: 0; bottom: 23px; display: flex; width: 142px; height: 142px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 8px solid var(--color-cream); border-radius: 50%; background: var(--color-yellow); text-align: center; font-family: var(--font-heading); font-size: 14px; font-style: italic; line-height: 1.2; transform: rotate(7deg); }
+.note-sparkle { font-size: 23px; font-style: normal; }
+.hero-caption { position: absolute; top: 58px; left: 1%; color: var(--color-muted); font-size: 8px; letter-spacing: .14em; writing-mode: vertical-rl; transform: rotate(180deg); }
+.scroll-cue { position: absolute; bottom: 23px; left: 50%; display: flex; align-items: center; gap: 10px; color: var(--color-muted-light); font-size: 8px; font-weight: 700; letter-spacing: .15em; transform: translateX(-50%); }
+.scroll-cue span { width: 28px; height: 1px; background: var(--color-coral); }
+
+/* Tentang: foto editorial di kiri dan statistik di kanan. */
+.about { background: var(--color-paper); }
+.about-grid { display: grid; grid-template-columns: .9fr 1fr; align-items: center; gap: clamp(55px, 9vw, 130px); }
+.about-visual { position: relative; padding: 0 26px 34px 0; }
+.about-photo { height: 470px; overflow: hidden; border-radius: 190px 190px 8px 8px; background: var(--color-peach); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-stamp { position: absolute; right: 0; bottom: 0; display: flex; width: 130px; height: 130px; flex-direction: column; align-items: center; justify-content: center; border: 7px solid var(--color-paper); border-radius: 50%; background: var(--color-sky); line-height: 1.2; transform: rotate(7deg); }
+.about-stamp span { font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.about-stamp strong { margin: 5px 0; font-family: var(--font-heading); font-size: 30px; font-weight: 500; }
+.about-caption { position: absolute; bottom: 4px; left: 0; display: flex; align-items: center; gap: 8px; color: var(--color-muted); font-size: 8px; font-weight: 700; letter-spacing: .11em; }
+.caption-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-coral); }
+.about-copy h2, .services h2, .testimonial-intro h2, .faq-intro h2 { margin-bottom: 22px; font-size: clamp(36px, 4vw, 49px); }
+.about-copy > p:not(.eyebrow) { max-width: 520px; color: var(--color-muted); font-size: 13px; }
+.about-copy .text-link { margin-top: 9px; }
+.stats-row { display: flex; justify-content: space-between; gap: 18px; margin-top: 43px; padding-top: 25px; border-top: 1px solid var(--color-line); }
+.stat { display: flex; flex-direction: column; }
+.stat strong { color: var(--color-coral-dark); font-family: var(--font-heading); font-size: 30px; line-height: 1.1; }
+.stat strong::after { content: "+"; font-family: var(--font-body); font-size: 15px; }
+.stat span { margin-top: 7px; color: var(--color-muted); font-size: 9px; }
+
+/* Galeri masonry-like menggunakan kombinasi tinggi kartu. */
+.portfolio { background: var(--color-cream); }
+.section-heading { max-width: 620px; margin: 0 auto 43px; }
+.section-heading.centered { text-align: center; }
+.section-heading.centered .eyebrow { justify-content: center; }
+.section-heading h2 { margin-bottom: 14px; font-size: clamp(38px, 4.5vw, 53px); }
+.section-heading > p:last-child { margin-bottom: 0; color: var(--color-muted); font-size: 13px; }
+.filter-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 31px; }
+.filter-button { padding: 9px 16px; border: 1px solid transparent; border-radius: 30px; background: transparent; color: var(--color-muted); cursor: pointer; font-size: 10px; transition: .2s ease; }
+.filter-button:hover, .filter-button.active { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-white); }
+.gallery-grid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; gap: 15px; }
+.gallery-item { position: relative; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: var(--color-peach); cursor: zoom-in; text-align: left; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(var(--color-brown-dark-rgb), .62)); content: ""; opacity: .8; }
+.gallery-tall { grid-row: span 2; }
+.gallery-wide { grid-column: span 2; }
+.gallery-label { position: absolute; z-index: 1; right: 17px; bottom: 13px; left: 17px; display: flex; justify-content: space-between; color: var(--color-white); font-size: 11px; font-weight: 600; }
+.gallery-label span { font-size: 16px; }
+.gallery-item[hidden] { display: none; }
+.gallery-note, .pricing-note { margin: 20px 0 0; color: var(--color-muted); font-size: 10px; text-align: center; }
+
+/* Kartu layanan pada latar berwarna lembut. */
+.services { background: var(--color-peach); }
+.services-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 42px; }
+.services-heading h2 { margin: 0; }
+.services-heading > p { max-width: 390px; margin: 0 0 5px; color: var(--color-muted); font-size: 13px; }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.service-card { position: relative; min-height: 247px; padding: 26px 23px 24px; border: 1px solid rgba(var(--color-shadow-rgb), .08); border-radius: 9px; background: rgba(var(--color-white-rgb), .62); transition: transform .25s ease, box-shadow .25s ease; }
+.service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
+.service-icon { display: grid; width: 41px; height: 41px; place-items: center; border-radius: 50%; background: var(--color-yellow); color: var(--color-ink); font-size: 21px; }
+.service-card:nth-child(2) .service-icon { background: var(--color-sky); }
+.service-card:nth-child(3) .service-icon { background: var(--color-service-lilac); }
+.service-card:nth-child(4) .service-icon { background: var(--color-service-sage); }
+.service-number { position: absolute; top: 29px; right: 23px; color: var(--color-muted-light); font-size: 9px; letter-spacing: .1em; }
+.service-card h3 { margin: 25px 0 9px; font-size: 22px; }
+.service-card p { margin-bottom: 17px; color: var(--color-muted); font-size: 11px; line-height: 1.7; }
+.service-card > a { color: var(--color-coral-dark); font-size: 17px; }
+
+/* Daftar harga per kategori, tabel layanan tambahan, serta tautan ketentuan. */
+.pricing { background: var(--color-paper); }
+.price-category + .price-category { margin-top: 42px; }
+.category-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; }
+.category-heading > span { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border: 1px solid rgba(var(--color-shadow-rgb), .12); border-radius: 50%; color: var(--color-teal); font-family: var(--font-heading); font-size: 17px; }
+.category-heading h3 { margin: 0; font-size: 27px; }
+.category-heading p { margin: 3px 0 0; color: var(--color-muted); font-size: 11px; }
+.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.price-card { position: relative; display: flex; flex-direction: column; padding: 31px 29px 28px; border: 1px solid var(--color-line); border-radius: 11px; background: var(--color-cream); }
+.price-featured { border: 1px solid var(--color-coral); background: var(--color-cream-alt); box-shadow: 0 15px 40px rgba(var(--color-shadow-rgb), .12); }
+.popular-tag { position: absolute; top: -13px; right: 22px; padding: 5px 11px; border-radius: 20px; background: var(--color-coral); color: var(--color-white); font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+.price-label { margin-bottom: 12px; color: var(--color-coral-dark); font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.price-card h4 { margin: 0 0 7px; font-family: var(--font-heading); font-size: 23px; font-weight: 500; line-height: 1.2; }
+.price-desc { min-height: 30px; margin-bottom: 15px; color: var(--color-muted); font-size: 11px; }
+.price-amount { margin-bottom: 16px; color: var(--color-brown-dark); font-family: var(--font-heading); font-size: clamp(21px, 2vw, 27px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.price-amount span { display: inline-block; margin-left: 3px; color: var(--color-muted); font-family: var(--font-body); font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.price-card ul { display: grid; gap: 10px; margin: 0 0 25px; padding: 20px 0 23px; border-top: 1px solid var(--color-line); list-style: none; }
+.price-card li { position: relative; padding-left: 21px; color: var(--color-brown-soft); font-size: 10px; }
+.price-card li::before { position: absolute; left: 0; color: var(--color-coral); content: "✓"; font-weight: 700; }
+.price-card .button { margin-top: auto; }
+.pricing-note { margin: 25px 0 0; padding: 15px 19px; border-left: 3px solid var(--color-teal); background: var(--color-cream-alt); color: var(--color-brown-soft); font-size: 11px; text-align: left; }
+.extras-block { margin-top: 48px; }
+.extras-table-wrap { overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-cream); }
+.extras-table { width: 100%; border-collapse: collapse; text-align: left; }
+.extras-table th, .extras-table td { padding: 13px 18px; border-bottom: 1px solid var(--color-line); font-size: 11px; }
+.extras-table th { background: var(--color-cream-alt); color: var(--color-brown-dark); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.extras-table td:last-child, .extras-table th:last-child { width: 34%; text-align: right; white-space: nowrap; }
+.extras-table tbody tr:last-child td { border-bottom: 0; }
+.terms-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; color: var(--color-teal); font-size: 11px; font-weight: 700; }
+
+/* Syarat booking disajikan dengan accordion yang mudah dipindai. */
+.terms { background: var(--color-cream); }
+.terms-layout { display: grid; grid-template-columns: .78fr 1fr; align-items: start; gap: 100px; }
+.terms-list details { border-color: var(--color-line); }
+
+/* Timeline penyerahan hasil dibedakan menurut jenis sesi. */
+.process { background: var(--color-sky); }
+.process .section-heading { max-width: 760px; margin-bottom: 50px; }
+.workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.workflow-card { padding: 30px; border: 1px solid rgba(var(--color-shadow-rgb), .1); border-radius: 12px; background: var(--color-paper); box-shadow: var(--shadow-soft); }
+.workflow-heading { display: flex; align-items: center; gap: 14px; padding-bottom: 19px; border-bottom: 1px solid var(--color-line); }
+.workflow-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 50%; background: var(--color-cream-alt); color: var(--color-teal); font-size: 22px; }
+.workflow-heading .price-label { margin-bottom: 5px; }
+.workflow-heading h3 { margin: 0; font-size: 23px; }
+.timeline-list { margin: 22px 0 0; padding: 0; list-style: none; }
+.timeline-list li { position: relative; display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding-bottom: 21px; }
+.timeline-list li:last-child { padding-bottom: 0; }
+.timeline-list li:not(:last-child)::after { position: absolute; top: 15px; bottom: 0; left: 6px; border-left: 1px dashed var(--color-line); content: ""; }
+.timeline-dot { position: relative; z-index: 1; width: 12px; height: 12px; margin-top: 5px; border: 3px solid var(--color-paper); border-radius: 50%; background: var(--color-teal); box-shadow: 0 0 0 1px var(--color-teal); }
+.timeline-list h4 { margin: 0 0 3px; font-family: var(--font-body); font-size: 12px; font-weight: 700; }
+.timeline-list p { margin: 0; color: var(--color-muted); font-size: 11px; }
+
+/* Testimoni: satu ulasan aktif agar tetap nyaman dibaca di semua layar. */
+.testimonials { background: var(--color-cream); }
+.testimonial-layout { display: grid; grid-template-columns: .75fr 1fr; align-items: center; gap: 90px; }
+.testimonial-intro h2 { margin-bottom: 15px; }
+.testimonial-intro > p:not(.eyebrow) { max-width: 320px; color: var(--color-muted); font-size: 12px; }
+.slider-controls { display: flex; gap: 9px; margin-top: 29px; }
+.slider-arrow { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 17px; transition: .2s ease; }
+.slider-arrow:hover { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-white); }
+.testimonial-card { position: relative; min-height: 320px; padding: 38px 42px 28px; border-radius: 12px; background: var(--color-paper); box-shadow: var(--shadow-soft); }
+.quote-mark { position: absolute; top: 5px; right: 28px; color: var(--color-peach); font-family: var(--font-heading); font-size: 100px; line-height: 1; }
+.rating { position: relative; margin-bottom: 22px; color: var(--color-rating); font-size: 13px; letter-spacing: .2em; }
+.testimonial-card blockquote { position: relative; min-height: 115px; margin: 0; font-family: var(--font-heading); font-size: 20px; line-height: 1.55; }
+.client-info { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.client-info img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+.client-info div { display: flex; flex-direction: column; }
+.client-info strong { font-size: 11px; }
+.client-info div span { color: var(--color-muted); font-size: 9px; }
+.client-sparkle { margin-left: auto; color: var(--color-coral); font-size: 26px; }
+.slider-dots { position: absolute; right: 42px; bottom: 39px; display: flex; gap: 6px; }
+.slider-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: var(--color-line); cursor: pointer; }
+.slider-dot.active { width: 20px; border-radius: 5px; background: var(--color-coral); }
+
+/* Instagram menjadi ajakan keluar ke akun, bukan tampilan feed. */
+.instagram { padding-top: 35px; background: var(--color-cream); }
+.instagram-panel { display: grid; min-height: 395px; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 50px; padding: 56px 66px; overflow: hidden; border-radius: var(--radius-large); background: var(--color-yellow); }
+.instagram-copy { position: relative; z-index: 1; }
+.instagram-icon { display: grid; width: 39px; height: 39px; margin-bottom: 18px; place-items: center; border-radius: 50%; background: rgba(var(--color-white-rgb), .55); }
+.instagram-copy .eyebrow { margin-bottom: 12px; color: var(--color-brown-soft); }
+.instagram-copy h2 { margin-bottom: 15px; font-size: clamp(34px, 3.8vw, 46px); }
+.instagram-copy h2 em { color: var(--color-coral-dark); }
+.instagram-copy > p:not(.eyebrow) { max-width: 370px; color: var(--color-brown-soft); font-size: 11px; }
+.instagram-copy .button { margin-top: 10px; }
+.instagram-preview { display: grid; height: 280px; grid-template-columns: .85fr 1fr .85fr; align-items: center; gap: 10px; transform: rotate(-3deg); }
+.instagram-preview a { height: 74%; overflow: hidden; border: 5px solid var(--color-white); border-radius: 7px; box-shadow: 0 8px 20px rgba(var(--color-shadow-rgb), .14); transition: transform .25s ease; }
+.instagram-preview a:nth-child(2) { z-index: 1; height: 100%; transform: translateY(-5px); }
+.instagram-preview a:nth-child(3) { transform: translateY(12px); }
+.instagram-preview a:hover { z-index: 2; transform: translateY(-8px) rotate(2deg) scale(1.04); }
+.instagram-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* FAQ accordion native details dan formulir kontak. */
+.faq { background: var(--color-paper); }
+.faq-layout { display: grid; grid-template-columns: .78fr 1fr; gap: 100px; }
+.faq-intro h2 { font-size: clamp(35px, 4vw, 46px); }
+.faq-intro > p:not(.eyebrow) { max-width: 340px; color: var(--color-muted); font-size: 12px; }
+.faq-intro .text-link { margin-top: 11px; }
+.faq-list details { border-bottom: 1px solid var(--color-line); }
+.faq-list details:first-child { border-top: 1px solid var(--color-line); }
+.faq-list summary { position: relative; padding: 19px 36px 19px 0; cursor: pointer; font-family: var(--font-heading); font-size: 17px; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after, .faq-list details[open] summary::after { position: absolute; top: 50%; right: 4px; color: var(--color-coral-dark); font-family: var(--font-body); font-size: 20px; transform: translateY(-50%); }
+.faq-list summary::after { content: "+"; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { max-width: 570px; margin: -4px 35px 20px 0; color: var(--color-muted); font-size: 11px; }
+
+.contact { background: var(--color-peach); }
+.contact .section-heading { margin-bottom: 43px; }
+.contact-layout { display: grid; grid-template-columns: 1fr .82fr; gap: 24px; }
+.contact-form { padding: 33px; border-radius: 12px; background: var(--color-paper); box-shadow: var(--shadow-soft); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form label { display: block; margin-bottom: 17px; color: var(--color-brown-soft); font-size: 10px; font-weight: 700; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; margin-top: 7px; padding: 12px 13px; border: 1px solid var(--color-line); border-radius: 6px; outline: 0; background: var(--color-cream); color: var(--color-ink); font-size: 11px; font-weight: 400; transition: border-color .2s ease, box-shadow .2s ease; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--color-coral); box-shadow: 0 0 0 3px rgba(var(--color-shadow-rgb), .12); }
+.contact-form textarea { resize: vertical; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--color-muted-light); }
+.form-note { margin: 10px 0 0; color: var(--color-muted); font-size: 9px; text-align: center; }
+.contact-info { overflow: hidden; border-radius: 12px; background: var(--color-cream); }
+.contact-info-card { padding: 30px 32px 22px; }
+.contact-info-card .eyebrow { margin-bottom: 10px; font-size: 8px; }
+.contact-info-card h3 { margin-bottom: 19px; font-size: 33px; }
+.info-item { display: flex; align-items: center; gap: 12px; margin-top: 15px; }
+.info-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: var(--color-paper); color: var(--color-coral-dark); font-size: 15px; }
+.info-item > span:last-child { display: flex; flex-direction: column; }
+.info-item small { color: var(--color-muted); font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.info-item strong { font-size: 10px; font-weight: 600; }
+.map-frame { height: 165px; }
+.map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(.72); }
+
+/* Footer dan tombol aksi yang selalu mudah dijangkau. */
+.site-footer { padding-top: 60px; background: var(--color-footer); color: var(--color-white); }
+.footer-main { display: grid; grid-template-columns: 1.5fr .8fr .8fr 1fr; gap: 45px; padding-bottom: 52px; }
+.brand-light .brand-mark { background: var(--gradient-logo); }
+.footer-brand > p { max-width: 290px; margin: 18px 0 8px; color: var(--color-footer-muted); font-size: 10px; }
+.footer-since { display: block; margin-bottom: 15px; color: var(--color-footer-accent); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.footer-instagram { display: inline-flex; align-items: center; gap: 8px; color: var(--color-footer-accent); font-size: 10px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links h3 { margin: 4px 0 8px; font-family: var(--font-body); font-size: 11px; font-weight: 700; }
+.footer-links a { color: var(--color-footer-muted); font-size: 10px; transition: color .2s ease; }
+.footer-links a:hover { color: var(--color-white); }
+.footer-note > span { color: var(--color-yellow); font-size: 29px; }
+.footer-note p { margin: 6px 0 14px; font-family: var(--font-heading); font-size: 24px; line-height: 1.3; }
+.footer-note em { color: var(--color-footer-accent); }
+.footer-note > a { color: var(--color-footer-accent); font-size: 10px; }
+.footer-note > a b { margin-left: 6px; }
+.footer-bottom { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid rgba(var(--color-white-rgb), .13); color: var(--color-footer-muted); font-size: 9px; }
+.footer-bottom a { color: var(--color-white); }
+.whatsapp-float { position: fixed; z-index: 19; right: 22px; bottom: 23px; display: grid; width: 53px; height: 53px; place-items: center; border: 3px solid var(--color-cream); border-radius: 50%; background: var(--color-whatsapp); color: var(--color-white); box-shadow: 0 6px 22px rgba(var(--color-whatsapp-rgb), .25); transition: transform .2s ease; }
+.whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }
+.whatsapp-float svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+.back-to-top { position: fixed; z-index: 18; right: 27px; bottom: 87px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-white); box-shadow: 0 4px 18px rgba(var(--color-shadow-rgb), .12); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
+.back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+/* Dialog lightbox dan transisi konten saat masuk viewport. */
+.lightbox { position: fixed; width: min(900px, calc(100% - 36px)); max-width: none; max-height: 90vh; padding: 25px 55px 20px; overflow: visible; border: 0; border-radius: 10px; background: var(--color-lightbox); color: var(--color-white); }
+.lightbox::backdrop { background: var(--color-lightbox-backdrop); backdrop-filter: blur(4px); }
+.lightbox-image { width: 100%; height: min(70vh, 650px); object-fit: contain; }
+.lightbox-caption { margin: 11px 0 0; color: var(--color-footer-muted); font-size: 11px; text-align: center; }
+.lightbox-close, .lightbox-nav { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(var(--color-white-rgb), .14); color: var(--color-white); cursor: pointer; }
+.lightbox-close { top: -15px; right: -15px; width: 38px; height: 38px; font-size: 25px; }
+.lightbox-nav { top: 50%; width: 40px; height: 40px; font-size: 28px; transform: translateY(-50%); }
+.lightbox-prev { left: 7px; }
+.lightbox-next { right: 7px; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Penyesuaian tablet dan mobile. */
+@media (max-width: 1050px) {
+  .site-nav { gap: 12px; }
+  .site-nav > a:not(.button) { font-size: 9px; }
+  .site-nav .nav-cta { padding-inline: 12px; }
+  .hero-grid { gap: 25px; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .terms-layout { gap: 50px; }
+  .footer-main { gap: 28px; }
+}
+@media (max-width: 820px) {
+  .section-pad { padding-block: 78px; }
+  .site-header { height: 70px; }
+  .menu-toggle { z-index: 22; display: block; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .site-nav { position: fixed; z-index: 21; top: 70px; right: 0; left: 0; display: flex; max-height: calc(100vh - 70px); flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; overflow: auto; border-top: 1px solid var(--color-line); background: var(--color-cream); box-shadow: 0 18px 25px rgba(var(--color-shadow-rgb), .1); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease; }
+  .site-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .site-nav > a:not(.button) { padding: 11px 0; border-bottom: 1px solid var(--color-line); font-size: 13px; }
+  .site-nav .nav-instagram { display: grid; width: 100%; height: auto; justify-content: start; padding: 11px 0; border-bottom: 1px solid var(--color-line); }
+  .site-nav .nav-cta { margin-top: 16px; }
+  .hero { min-height: auto; padding-top: 55px; padding-bottom: 85px; }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 17px; }
+  .hero-visual { height: 400px; }
+  .hero-photo { width: 88%; }
+  .hero-note { width: 115px; height: 115px; font-size: 12px; }
+  .hero h1 { font-size: clamp(39px, 6vw, 54px); }
+  .hero-actions .button { min-height: 47px; padding-inline: 15px; font-size: 10px; }
+  .about-grid { gap: 46px; }
+  .about-photo { height: 390px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 170px; }
+  .testimonial-layout { gap: 42px; }
+  .instagram-panel { grid-template-columns: 1fr 1fr; gap: 25px; padding: 42px; }
+  .faq-layout { gap: 50px; }
+  .footer-main { grid-template-columns: 1.3fr 1fr 1fr; }
+  .footer-note { display: none; }
+}
+@media (max-width: 600px) {
+  .container { width: min(100% - 36px, 460px); }
+  .section-pad { padding-block: 65px; }
+  .hero { padding-top: 45px; padding-bottom: 75px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .hero-copy { padding: 0; }
+  .hero-copy .eyebrow { margin-bottom: 17px; }
+  .hero h1 { max-width: 440px; margin-bottom: 16px; font-size: clamp(42px, 11vw, 57px); }
+  .hero-intro { max-width: 420px; font-size: 13px; }
+  .hero-proof { margin-top: 25px; }
+  .hero-visual { height: 370px; margin-inline: 8px; }
+  .hero-photo { right: 5%; width: 82%; }
+  .hero-caption { top: 35px; }
+  .hero-note { right: -4px; bottom: 17px; width: 102px; height: 102px; border-width: 6px; font-size: 11px; }
+  .scroll-cue { bottom: 24px; font-size: 7px; white-space: nowrap; }
+  .about-grid { grid-template-columns: 1fr; gap: 39px; }
+  .about-visual { max-width: 420px; margin-inline: auto; }
+  .about-photo { height: 390px; }
+  .about-copy h2, .services h2, .testimonial-intro h2, .faq-intro h2 { font-size: 39px; }
+  .stats-row { margin-top: 30px; }
+  .stat strong { font-size: 26px; }
+  .section-heading { margin-bottom: 31px; }
+  .section-heading h2 { font-size: 39px; }
+  .section-heading > p:last-child { font-size: 12px; }
+  .filter-row { justify-content: flex-start; flex-wrap: nowrap; margin-right: -18px; padding: 0 18px 8px 0; overflow-x: auto; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-button { flex: 0 0 auto; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 9px; }
+  .gallery-tall { grid-row: span 2; }
+  .gallery-wide { grid-column: span 2; }
+  .gallery-label { right: 10px; bottom: 9px; left: 10px; font-size: 9px; }
+  .services-heading { display: block; margin-bottom: 29px; }
+  .services-heading > p { margin-top: 17px; }
+  .service-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .service-card { min-height: 230px; padding: 19px 15px; }
+  .service-card h3 { margin-top: 20px; font-size: 20px; }
+  .service-card p { font-size: 10px; }
+  .service-number { top: 21px; right: 14px; }
+  .price-grid { grid-template-columns: 1fr; gap: 25px; }
+  .price-card { padding: 28px 25px 24px; }
+  .price-desc { min-height: 0; }
+  .pricing-note { line-height: 1.6; }
+  .workflow-grid { grid-template-columns: 1fr; gap: 14px; }
+  .workflow-card { padding: 24px 20px; }
+  .testimonial-layout { grid-template-columns: 1fr; gap: 28px; }
+  .testimonial-intro > p:not(.eyebrow) { max-width: 400px; }
+  .slider-controls { display: none; }
+  .testimonial-card { min-height: 340px; padding: 30px 24px 25px; }
+  .testimonial-card blockquote { min-height: 150px; font-size: 18px; }
+  .slider-dots { right: 24px; bottom: 37px; }
+  .instagram { padding-top: 12px; }
+  .instagram-panel { grid-template-columns: 1fr; gap: 24px; padding: 32px 26px 30px; }
+  .instagram-copy h2 { font-size: 39px; }
+  .instagram-preview { height: 220px; gap: 7px; }
+  .instagram-preview a { border-width: 4px; }
+  .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+  .terms-layout { grid-template-columns: 1fr; gap: 32px; }
+  .faq-list summary { font-size: 16px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 16px; }
+  .contact-form { padding: 24px 19px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-info-card { padding: 25px 23px 21px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-bottom: 35px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { min-height: 75px; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; padding-block: 13px; }
+  .footer-bottom > span:first-child { width: 100%; }
+  .footer-bottom > span:last-child { display: none; }
+  .whatsapp-float { right: 15px; bottom: 16px; width: 49px; height: 49px; }
+  .back-to-top { right: 19px; bottom: 74px; width: 38px; height: 38px; }
+  .lightbox { padding: 25px 35px 18px; }
+  .lightbox-image { height: 65vh; }
+  .lightbox-prev { left: -1px; }
+  .lightbox-next { right: -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

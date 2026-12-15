@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252624"/>
+      <stop offset=".58" stop-color="#168f8b"/>
+      <stop offset="1" stop-color="#42bfcd"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#f7f1e8"/>
+  <text x="20" y="51" fill="url(#logo-gradient)" font-family="Georgia,serif" font-size="54" font-style="italic" font-weight="700">L</text>
+</svg>
